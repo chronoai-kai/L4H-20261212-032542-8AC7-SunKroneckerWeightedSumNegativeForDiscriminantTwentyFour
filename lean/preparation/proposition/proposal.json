@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The sum runs over positive integers $n\\le x$.",
+      "id": "positive-summation-indices",
+      "lean_fragment": "∑ n ∈ Finset.Icc 1 (Nat.floor x),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $\\Omega(n)$ count its prime factors with multiplicity",
+      "id": "multiplicity-and-parity",
+      "lean_fragment": "(-1 : ℤ) ^ (n + n.primeFactorsList.length)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $\\left(\\frac{24}{n}\\right)$ be the Kronecker symbol.",
+      "id": "kronecker-character",
+      "lean_fragment": "let chi24 : ℕ → ℤ := fun n =>\n    let r := n % 24\n    if r = 1 ∨ r = 5 ∨ r = 19 ∨ r = 23 then 1\n    else if r = 7 ∨ r = 11 ∨ r = 13 ∨ r = 17 then -1\n    else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The cutoff $x$ is real and satisfies $x\\ge 90601$.",
+      "id": "real-cutoff-and-threshold",
+      "lean_fragment": "∀ x : ℝ, 90601 ≤ x →\n    (∑ n ∈ Finset.Icc 1 (Nat.floor x),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nS_{24}(x)=\\sum_{1\\le n\\le x}(-1)^{n-\\Omega(n)}\\left(\\frac{24}{n}\\right).\n$$\n\nProve or disprove that $S_{24}(x)<0$ for every real $x\\ge 90601$.",
+      "id": "strict-negativity",
+      "lean_fragment": "(∑ n ∈ Finset.Icc 1 (Nat.floor x),\n      (-1 : ℤ) ^ (n + n.primeFactorsList.length) * chi24 n) < 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3ce81d55e8dcb5cca037f42dd2c54a576b666ea8",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition states the discriminant twenty-four conjecture with every real cutoff, uses its floor for the finite sum, and encodes the Kronecker character by its residues modulo twenty-four.",
+      "credit": "Zhi-Wei Sun proposed this conjecture in On a Pair of Zeta Functions. The cited author version is dated 20 October 2016. The conjecture is on page nine, and the preceding paragraph credits the author’s computation.",
+      "motivation": "Sun used computation to ask whether the alternating Liouville sum weighted by the real quadratic character of discriminant twenty-four stays strictly negative from the stated threshold onward. The character vanishes on even indices, so the alternating sign reverses the ordinary quadratic twist on the terms that contribute.",
+      "statement": "For each positive integer $n$, let $\\Omega(n)$ count its prime factors with multiplicity and let $\\left(\\frac{24}{n}\\right)$ be the Kronecker symbol. For real $x$, define\n\n$$\nS_{24}(x)=\\sum_{1\\le n\\le x}(-1)^{n-\\Omega(n)}\\left(\\frac{24}{n}\\right).\n$$\n\nProve or disprove that $S_{24}(x)<0$ for every real $x\\ge 90601$.",
+      "title": "Sun’s conjecture on the negative Kronecker-weighted sum for discriminant 24"
+    },
+    "zh": {
+      "contribution": "Lean 命题保留判别式二十四分项对全体实数截点的量词，将截点向下取整后作有限求和，并通过模二十四的剩余类实现克罗内克符号。",
+      "credit": "本猜想由孙智伟在《一对泽塔函数》中提出。所引作者第十三版日期为二零一六年十月二十日。原断言在第九页，前页末段说明猜想基于作者的计算。",
+      "motivation": "孙智伟根据计算提出，判别式二十四对应的实二次特征给刘维尔函数的交错和加权之后，部分和是否从指定截点起始终严格为负。该特征在偶数处为零，因此交错因子在所有非零项上将通常的二次特征加权项变号。",
+      "statement": "对正整数 $n$，令 $\\Omega(n)$ 表示按重数计的素因子个数，令 $\\left(\\frac{24}{n}\\right)$ 表示克罗内克符号。对实数 $x$，定义\n\n$$\nS_{24}(x)=\\sum_{1\\le n\\le x}(-1)^{n-\\Omega(n)}\\left(\\frac{24}{n}\\right).\n$$\n\n证明或否证：对每个实数 $x\\ge 90601$，都有 $S_{24}(x)<0$。",
+      "title": "孙智伟关于判别式 24 的克罗内克符号加权和严格为负的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-032542-8AC7-SunKroneckerWeightedSumNegativeForDiscriminantTwentyFour",
+  "review_scope": {
+    "boundary_cases": "The interval includes one and the floor of the cutoff. The threshold itself is admitted. At nonintegral cutoffs the index set is constant until the next integer.",
+    "correspondence": {
+      "conclusion": "The entire integer partial sum is strictly negative at every admissible cutoff. The conjectural direction is encoded as strict inequality with zero on the right.",
+      "correspondence": "The floor preserves the integer index set, and adding the prime-factor count to the index preserves the parity of subtracting it. The residue function supplies the same character value for each positive integer.",
+      "definitions": "The summand is the alternating multiplicity-based sign times the Kronecker character of discriminant twenty-four. The Lean residue table follows the supplementary law for two and quadratic reciprocity for three.",
+      "hypotheses": "The assertion holds for every real cutoff at least 90601. Positive integer indices can contribute only when they are at most the cutoff.",
+      "reviewer": "site-review-crUxXsm28o7GQ8iJJd9q7Kf7vvSAkbqw-xWQT_KbbDU",
+      "scope": "The frozen target covers the individually stated discriminant twenty-four case. Sun gives different cutoffs or signs for the seven other discriminants in the same conjecture.",
+      "source_statement": "The Introduction of the thirteenth arXiv version gives the discriminant twenty-four assertion on page nine in Conjecture One dot Three. Page two fixes the convention for counting prime factors with multiplicity."
+    },
+    "dependencies": "The frozen text imports Mathlib for the floor, finite intervals, prime factors with multiplicity, and integer arithmetic. The character is defined within the target by its residue values.",
+    "domains": "The cutoff ranges over the reals, the summation indices over positive natural numbers, and the weights and sum over the integers.",
+    "nonvacuity": "The real cutoff 90601 meets the hypothesis. The index one occurs at every admissible cutoff, has an empty prime-factor list, and has character value one.",
+    "preparer": "site-publication-3ce81d55e8dcb5cca037f42dd2c54a576b666ea8",
+    "reviewer": "site-review-crUxXsm28o7GQ8iJJd9q7Kf7vvSAkbqw-xWQT_KbbDU",
+    "source_sha256": "5fb044ad6795a46040bbf78228b4ca2bd58edbde1312f944518ac555f4061d90",
+    "target_digest": "6df35401da77766a8b8e8f365f67b67b223c076c9bab5da1d59511daf625cfa2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhi-Wei Sun"
+    ],
+    "locator": "Page nine, Conjecture One dot Three, the assertion for discriminant twenty-four.",
+    "path": "README.md",
+    "prior_credit": "Zhi-Wei Sun posed this assertion based on computation. This version reports no upper endpoint for the computation in this case.",
+    "revision": "3ce81d55e8dcb5cca037f42dd2c54a576b666ea8",
+    "sha256": "5fb044ad6795a46040bbf78228b4ca2bd58edbde1312f944518ac555f4061d90"
+  },
+  "source_digest": "5fb044ad6795a46040bbf78228b4ca2bd58edbde1312f944518ac555f4061d90",
+  "sources": {
+    "README.md": {
+      "sha256": "5fb044ad6795a46040bbf78228b4ca2bd58edbde1312f944518ac555f4061d90"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  let chi24 : ℕ → ℤ := fun n =>\n    let r := n % 24\n    if r = 1 ∨ r = 5 ∨ r = 19 ∨ r = 23 then 1\n    else if r = 7 ∨ r = 11 ∨ r = 13 ∨ r = 17 then -1\n    else 0\n  ∀ x : ℝ, 90601 ≤ x →\n    (∑ n ∈ Finset.Icc 1 (Nat.floor x),\n      (-1 : ℤ) ^ (n + n.primeFactorsList.length) * chi24 n) < 0\n",
+    "state": "preparing",
+    "target_digest": "6df35401da77766a8b8e8f365f67b67b223c076c9bab5da1d59511daf625cfa2"
+  },
+  "target_id": "proposition"
+}

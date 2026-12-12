@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Index zero is excluded. An integral cutoff is included as an index, and a nonintegral cutoff includes its floor.",
+      "clause": "positive-summation-indices",
+      "conclusion": "This interval contributes exactly the index set of the original partial sum to the strict inequality.",
+      "definitions": "Membership in the closed natural interval from one to the natural floor is equivalent to the original integer index bound at an admissible real cutoff.",
+      "dependencies": "The translation uses the floor property for reals and the inclusive endpoints of the finite natural interval.",
+      "hypotheses": "The cutoff is at least 90601, so the natural floor represents the usual nonnegative integer floor.",
+      "nonvacuity": "Index one belongs to the interval for every admissible cutoff, so the summation range is nonempty.",
+      "quantifiers": "For each admissible real cutoff the sum has one term per positive integer at most that cutoff.",
+      "scope_and_credit": "Sun uses positive integer summation indices in the definition of the character-weighted partial sum on page nine.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The factor list of one is empty. A prime power has one entry per copy of the prime, so multiplicities affect its sign.",
+      "clause": "multiplicity-and-parity",
+      "conclusion": "The two exponents have the same parity and give the same power of negative one in the integer summand.",
+      "definitions": "The length of the prime-factor list counts a repeated prime once per occurrence. The sum and difference of the index and this count differ by twice the count.",
+      "dependencies": "The equivalence uses the Mathlib list of prime factors and the parity of integer powers of negative one.",
+      "hypotheses": "Each summation index is positive, so its prime-factor count is defined and is at most the index.",
+      "nonvacuity": "The summand at index one uses the odd exponent one, and this index occurs at every admissible cutoff.",
+      "quantifiers": "At each index of each admissible sum the exponent is determined by the same prime-factor count.",
+      "scope_and_credit": "Sun defines the capital Omega convention in the abstract and on page two, and uses its difference with the index in the exponent on page nine.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The symbol at denominator one is one. All residue classes outside the eight classes coprime to six have value zero.",
+      "clause": "kronecker-character",
+      "conclusion": "The product is one at residues one, five, nineteen and twenty-three, and negative one at residues seven, eleven, thirteen and seventeen, all modulo twenty-four.",
+      "definitions": "At even indices and multiples of three the symbol vanishes. At indices coprime to six its value is the product of the characters of two and three, determined by the index modulo eight and twelve.",
+      "dependencies": "The residue calculation uses multiplicativity, the supplementary law for two, and quadratic reciprocity for three. The Lean definition evaluates these cases directly.",
+      "hypotheses": "The original general definition permits a discriminant congruent to zero or one modulo four. Twenty-four satisfies it by being divisible by four.",
+      "nonvacuity": "Denominator one already gives a nonzero coefficient, and residue seven gives negative one within the admissible summation range.",
+      "quantifiers": "The Kronecker symbol is evaluated at every positive denominator with numerator fixed to twenty-four.",
+      "scope_and_credit": "Sun specifies the Kronecker symbol in Conjecture One dot Three and expressly includes the discriminant twenty-four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The cutoff 90601 is admitted, and the cutoff 90600 lies outside the scope. Fractional cutoffs above the threshold are included.",
+      "clause": "real-cutoff-and-threshold",
+      "conclusion": "Every cutoff satisfying the stated inclusive lower bound must satisfy the same strict negative-sum conclusion.",
+      "definitions": "The real cutoff determines a natural floor only for the finite index set. The inequality on the cutoff is a real inequality.",
+      "dependencies": "The Lean binder has real type and the numeral in the premise is interpreted as a real number.",
+      "hypotheses": "The sole cutoff hypothesis is being at least 90601. The discriminant is fixed in the definition of the weight.",
+      "nonvacuity": "The real cutoff 90601 satisfies the premise with equality, and cutoffs strictly larger also satisfy it.",
+      "quantifiers": "The Lean quantifier is universal over real cutoffs, and the premise restricts it to the inclusive half-line in the original assertion.",
+      "scope_and_credit": "The cutoff belongs to Sun’s separate discriminant twenty-four assertion on page nine.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero sum at the included threshold or at a later cutoff would violate strict negativity.",
+      "clause": "strict-negativity",
+      "conclusion": "The comparison is strictly less than zero. An admissible cutoff with a nonnegative sum would refute the same universal assertion.",
+      "definitions": "The integer sum multiplies the alternating sign by the Kronecker value at each index from one through the floor.",
+      "dependencies": "The conclusion uses finite summation and order on the integers together with the parity and character encodings audited in the preceding clauses.",
+      "hypotheses": "The negative-sum assertion is made under the sole inclusive lower bound for this fixed discriminant.",
+      "nonvacuity": "The sum is a well-defined finite integer at the threshold, so the comparison has a mathematical value there.",
+      "quantifiers": "The target compares the sum with zero at every real cutoff in the stated half-line.",
+      "scope_and_credit": "Sun gives the strict negative direction for discriminant twenty-four as an explicit independent subquestion in the original conjecture.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cc550ee987b9907f7f44051be338b724e63aaba86640c309b648f03ea3038662",
+  "repository": "lean4human/L4H-20261212-032542-8AC7-SunKroneckerWeightedSumNegativeForDiscriminantTwentyFour",
+  "reviewer_operation": "site-review-crUxXsm28o7GQ8iJJd9q7Kf7vvSAkbqw-xWQT_KbbDU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The cited version defines positive integer indices and multiplicity on page two, introduces the finite Kronecker-weighted sum on page nine, and expressly asserts strict negativity for all cutoffs from 90601 in its discriminant twenty-four case. The five anchored clauses cover the index set, sign, character, universal cutoff and strict comparison. Each other discriminant is given its own assertion in the same conjecture. The computation mentioned on page eight supplies the historical motivation.",
+  "source_digest": "5fb044ad6795a46040bbf78228b4ca2bd58edbde1312f944518ac555f4061d90",
+  "target_id": "proposition"
+}
