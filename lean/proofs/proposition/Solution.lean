@@ -1,5 +1,6 @@
 import Target
 import CheckedLarge
+import VerifyCertificate
 
 open scoped BigOperators
 

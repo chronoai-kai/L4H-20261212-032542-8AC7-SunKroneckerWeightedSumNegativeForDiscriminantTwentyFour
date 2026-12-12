@@ -1,3 +1,4 @@
+import ArithmeticData
 import Mathlib.NumberTheory.ArithmeticFunction.Liouville
 import Mathlib.Algebra.Ring.GeomSum
 import Mathlib.Algebra.BigOperators.Intervals
@@ -9,12 +10,6 @@ import Mathlib.Tactic.Ring
 
 open scoped BigOperators ArithmeticFunction
 open ArithmeticFunction
-
-def chi24 (n : ℕ) : ℤ :=
-  let r := n % 24
-  if r = 1 ∨ r = 5 ∨ r = 19 ∨ r = 23 then 1
-  else if r = 7 ∨ r = 11 ∨ r = 13 ∨ r = 17 then -1
-  else 0
 
 theorem chi24_reduce (n : ℕ) : chi24 (n % 24) = chi24 n := by
   simp [chi24]
@@ -166,16 +161,6 @@ theorem signedPrefix_convolution (n : ℕ) :
           exact ⟨⟨h.1, (Nat.le_mul_of_pos_right k hd0).trans h.2⟩, Nat.mul_pos h.1 hd0, h.2⟩
       rw [← Finset.sum_filter, hD]
       exact Finset.sum_congr rfl fun k _ => mul_comm _ _
-
-def chiPrefix (n : ℕ) : ℤ :=
-  let r := n % 24
-  if 1 ≤ r ∧ r ≤ 4 then 1
-  else if r = 5 ∨ r = 6 then 2
-  else if 7 ≤ r ∧ r ≤ 10 then 1
-  else if 13 ≤ r ∧ r ≤ 16 then -1
-  else if r = 17 ∨ r = 18 then -2
-  else if 19 ≤ r ∧ r ≤ 22 then -1
-  else 0
 
 theorem chiPrefix_succ (n : ℕ) : chiPrefix (n + 1) = chiPrefix n + chi24 (n + 1) := by
   have table : ∀ r : Fin 24, chiPrefix (r.val + 1) = chiPrefix r.val + chi24 (r.val + 1) := by

@@ -2,9 +2,6 @@ import Convolution
 
 open scoped BigOperators
 
-def coprimeSixPrefix (n : ℕ) : ℕ :=
-  2 * (n / 6) + (if 1 ≤ n % 6 then 1 else 0) + (if 5 ≤ n % 6 then 1 else 0)
-
 theorem chi24_sq (k : ℕ) : chi24 (k ^ 2) = if k % 6 = 1 ∨ k % 6 = 5 then 1 else 0 := by
   have table : ∀ r : Fin 24, chi24 (r.val ^ 2) =
       if r.val % 6 = 1 ∨ r.val % 6 = 5 then 1 else 0 := by decide +kernel
