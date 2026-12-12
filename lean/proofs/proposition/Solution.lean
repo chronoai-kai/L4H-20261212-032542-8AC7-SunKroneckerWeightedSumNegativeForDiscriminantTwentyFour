@@ -1,5 +1,4 @@
 import Target
-import CheckedSmall
 import CheckedLarge
 
 open scoped BigOperators
