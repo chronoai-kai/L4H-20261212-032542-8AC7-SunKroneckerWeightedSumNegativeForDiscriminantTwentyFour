@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-032542-8AC7-SunKroneckerWeightedSumNegativeForDiscriminantTwentyFour",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, let $\\Omega(n)$ count its prime factors with multiplicity and let $\\left(\\frac{24}{n}\\right)$ be the Kronecker symbol. For real $x$, define\n\n$$\nS_{24}(x)=\\sum_{1\\le n\\le x}(-1)^{n-\\Omega(n)}\\left(\\frac{24}{n}\\right).\n$$\n\nProve or disprove that $S_{24}(x)<0$ for every real $x\\ge 90601$.",
+          "title": "Sun’s conjecture on the negative Kronecker-weighted sum for discriminant 24",
+          "value": "The conjecture tests whether twisting the Liouville function by a real quadratic character produces a persistent strict sign from an explicit cutoff."
+        },
+        "zh": {
+          "statement": "对正整数 $n$，令 $\\Omega(n)$ 表示按重数计的素因子个数，令 $\\left(\\frac{24}{n}\\right)$ 表示克罗内克符号。对实数 $x$，定义\n\n$$\nS_{24}(x)=\\sum_{1\\le n\\le x}(-1)^{n-\\Omega(n)}\\left(\\frac{24}{n}\\right).\n$$\n\n证明或否证：对每个实数 $x\\ge 90601$，都有 $S_{24}(x)<0$。",
+          "title": "孙智伟关于判别式 24 的克罗内克符号加权和严格为负的猜想",
+          "value": "这项猜想考察刘维尔函数乘上实二次特征后，其部分和能否从一个明确的截点起始终保持严格的同一符号。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Zhi-Wei Sun"
+        ],
+        "locator": "Page nine, Conjecture One dot Three, the assertion for discriminant twenty-four.",
+        "path": "README.md",
+        "prior_credit": "Zhi-Wei Sun posed this assertion based on computation. This version reports no upper endpoint for the computation in this case.",
+        "revision": "3ce81d55e8dcb5cca037f42dd2c54a576b666ea8",
+        "sha256": "5fb044ad6795a46040bbf78228b4ca2bd58edbde1312f944518ac555f4061d90"
+      },
+      "state": "preparing",
+      "target_digest": "6df35401da77766a8b8e8f365f67b67b223c076c9bab5da1d59511daf625cfa2"
+    }
+  }
 }
