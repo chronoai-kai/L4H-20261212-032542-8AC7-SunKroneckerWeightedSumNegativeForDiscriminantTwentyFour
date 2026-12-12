@@ -24,6 +24,30 @@
           "value": "这项猜想考察刘维尔函数乘上实二次特征后，其部分和能否从一个明确的截点起始终保持严格的同一符号。"
         }
       },
+      "review": {
+        "boundary_cases": "The interval includes one and the floor of the cutoff. The threshold itself is admitted. At nonintegral cutoffs the index set is constant until the next integer.",
+        "correspondence": {
+          "conclusion": "The entire integer partial sum is strictly negative at every admissible cutoff. The conjectural direction is encoded as strict inequality with zero on the right.",
+          "correspondence": "The floor preserves the integer index set, and adding the prime-factor count to the index preserves the parity of subtracting it. The residue function supplies the same character value for each positive integer.",
+          "definitions": "The summand is the alternating multiplicity-based sign times the Kronecker character of discriminant twenty-four. The Lean residue table follows the supplementary law for two and quadratic reciprocity for three.",
+          "hypotheses": "The assertion holds for every real cutoff at least 90601. Positive integer indices can contribute only when they are at most the cutoff.",
+          "reviewer": "site-review-crUxXsm28o7GQ8iJJd9q7Kf7vvSAkbqw-xWQT_KbbDU",
+          "scope": "The frozen target covers the individually stated discriminant twenty-four case. Sun gives different cutoffs or signs for the seven other discriminants in the same conjecture.",
+          "source_statement": "The Introduction of the thirteenth arXiv version gives the discriminant twenty-four assertion on page nine in Conjecture One dot Three. Page two fixes the convention for counting prime factors with multiplicity."
+        },
+        "dependencies": "The frozen text imports Mathlib for the floor, finite intervals, prime factors with multiplicity, and integer arithmetic. The character is defined within the target by its residue values.",
+        "domains": "The cutoff ranges over the reals, the summation indices over positive natural numbers, and the weights and sum over the integers.",
+        "evidence": {
+          "audit_sha256": "d98cbc889d1738f5ae9b85a1cb8f08bbd02d6ff3ae9e7ce1394266aa09ebd29a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cc550ee987b9907f7f44051be338b724e63aaba86640c309b648f03ea3038662"
+        },
+        "nonvacuity": "The real cutoff 90601 meets the hypothesis. The index one occurs at every admissible cutoff, has an empty prime-factor list, and has character value one.",
+        "preparer": "site-publication-3ce81d55e8dcb5cca037f42dd2c54a576b666ea8",
+        "reviewer": "site-review-crUxXsm28o7GQ8iJJd9q7Kf7vvSAkbqw-xWQT_KbbDU",
+        "source_sha256": "5fb044ad6795a46040bbf78228b4ca2bd58edbde1312f944518ac555f4061d90",
+        "target_digest": "6df35401da77766a8b8e8f365f67b67b223c076c9bab5da1d59511daf625cfa2"
+      },
       "source": {
         "authors": [
           "Zhi-Wei Sun"
@@ -34,7 +58,7 @@
         "revision": "3ce81d55e8dcb5cca037f42dd2c54a576b666ea8",
         "sha256": "5fb044ad6795a46040bbf78228b4ca2bd58edbde1312f944518ac555f4061d90"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6df35401da77766a8b8e8f365f67b67b223c076c9bab5da1d59511daf625cfa2"
     }
   }
